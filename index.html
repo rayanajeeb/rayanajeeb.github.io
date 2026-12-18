@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Rayan Ajeeb</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+  >
+
+
+  <style>
+
+    /* =========================================================
+       COLORS
+    ========================================================= */
+
+    :root {
+
+      --navy: #17324d;
+
+      --navy-light: #2f5d7c;
+
+      --copper: #b87333;
+
+      --text: #263238;
+
+      --light-bg: #f5f7f9;
+
+      --border: #d9e0e6;
+
+      --white: #ffffff;
+
+    }
+
+
+
+    /* =========================================================
+       GENERAL STYLE
+    ========================================================= */
+
+    body {
+
+      margin: 0;
+
+      font-family: Arial, sans-serif;
+
+      color: var(--text);
+
+      background: var(--white);
+
+      font-size: 16px;
+
+    }
+
+
+
+    a {
+
+      color: var(--navy-light);
+
+      text-decoration: none;
+
+    }
+
+
+
+    a:hover {
+
+      color: var(--navy);
+
+      text-decoration: underline;
+
+    }
+
+
+
+    /* =========================================================
+       NAVIGATION BAR
+    ========================================================= */
+
+    nav {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      padding: 20px 65px;
+
+      background: var(--white);
+
+      border-bottom: 3px solid var(--navy);
+
+      position: sticky;
+
+      top: 0;
+
+      z-index: 10;
+
+    }
+
+
+
+    nav .name {
+
+      font-size: 25px;
+
+      font-weight: bold;
+
+      color: var(--navy);
+
+    }
+
+
+
+    nav a {
+
+      margin-left: 24px;
+
+      color: var(--text);
+
+      font-size: 16px;
+
+      font-weight: 500;
+
+    }
+
+
+
+    nav a:hover {
+
+      color: var(--navy-light);
+
+      text-decoration: none;
+
+    }
+
+
+
+    /* =========================================================
+       PAGE LAYOUT
+    ========================================================= */
+
+.container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  display: flex;
+  min-height: calc(100vh - 70px);
+}
+
+
+    /* =========================================================
+       NEW SIDEBAR DESIGN
+    ========================================================= */
+
+   .sidebar {
+  width: clamp(280px, 23%, 420px);
+  flex-shrink: 0;
+  background: var(--navy);
+  color: white;
+  padding: 55px 35px;
+  box-sizing: border-box;
+  min-height: calc(100vh - 70px);
+}
+
+
+    .photo {
+
+      width: 100%;
+
+      max-width: 240px;
+
+      height: 290px;
+
+      display: block;
+
+      margin: 0 auto 28px auto;
+
+      object-fit: cover;
+
+      object-position: center top;
+
+     border-radius: 0;
+border: none;
+
+      box-sizing: border-box;
+
+    }
+
+
+
+    .sidebar h2 {
+
+      font-size: 29px;
+
+      margin-top: 0;
+
+      margin-bottom: 12px;
+
+      color: white;
+
+      text-align: center;
+
+    }
+
+
+
+    .sidebar-description {
+
+      font-size: 16px;
+
+      line-height: 1.6;
+
+      color: #e7edf3;
+
+      text-align: center;
+
+      margin-bottom: 30px;
+
+    }
+
+
+
+    .profile-info {
+
+      margin-top: 30px;
+
+      padding-top: 25px;
+
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+
+    }
+
+
+
+    .profile-info p {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 12px;
+
+      margin: 16px 0;
+
+      font-size: 16px;
+
+      line-height: 1.4;
+
+      color: white;
+
+    }
+
+
+
+    .profile-info i {
+
+      width: 22px;
+
+      font-size: 18px;
+
+      color: var(--copper);
+
+    }
+
+
+
+    .profile-info a {
+
+      color: white;
+
+    }
+
+
+
+    .profile-info a:hover {
+
+      color: #f0c8a5;
+
+    }
+
+
+
+    /* =========================================================
+       MAIN CONTENT
+    ========================================================= */
+
+    .main {
+
+      flex: 1;
+
+      padding: 60px 60px;
+
+      box-sizing: border-box;
+
+    }
+
+
+
+    .page {
+
+      display: none;
+
+    }
+
+
+
+    .page.active {
+
+      display: block;
+
+    }
+
+
+
+    h1 {
+
+      font-size: 42px;
+
+      margin-top: 0;
+
+      margin-bottom: 25px;
+
+      color: var(--navy);
+
+    }
+
+
+
+    h2 {
+
+      font-size: 30px;
+
+      border-bottom: 2px solid var(--border);
+
+      padding-bottom: 8px;
+
+      margin-top: 0;
+
+      margin-bottom: 25px;
+
+      color: var(--navy);
+
+    }
+
+
+
+    .hero p,
+    .page p {
+
+      font-size: 18px;
+
+      line-height: 1.75;
+
+    }
+
+
+
+    /* =========================================================
+       RESEARCH KEYWORDS
+    ========================================================= */
+
+    .keywords {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 12px;
+
+      margin-top: 20px;
+
+    }
+
+
+
+    .keywords span {
+
+      background: var(--light-bg);
+
+      border: 1px solid var(--border);
+
+      border-left: 5px solid var(--copper);
+
+      border-radius: 8px;
+
+      padding: 10px 14px;
+
+      font-size: 16px;
+
+      color: var(--text);
+
+    }
+
+
+
+    /* =========================================================
+       RESEARCH PROJECTS
+    ========================================================= */
+
+    .project {
+
+      margin-top: 35px;
+
+      padding-bottom: 30px;
+
+      border-bottom: 2px solid var(--border);
+
+    }
+
+
+
+    .project h3 {
+
+      font-size: 22px;
+
+      margin-bottom: 12px;
+
+      color: var(--navy);
+
+    }
+
+
+
+    .project p {
+
+      font-size: 17px;
+
+      line-height: 1.65;
+
+      color: #444;
+
+    }
+
+
+
+    .see-more {
+
+      font-size: 14px;
+
+      color: var(--navy);
+
+      border: 1.5px solid var(--copper);
+
+      border-radius: 6px;
+
+      padding: 3px 7px;
+
+      margin-left: 8px;
+
+      font-weight: bold;
+
+    }
+
+
+
+    .see-more:hover {
+
+      background: var(--light-bg);
+
+      text-decoration: none;
+
+    }
+
+
+
+    /* =========================================================
+       PUBLICATIONS
+    ========================================================= */
+
+  /* =========================================================
+   PUBLICATIONS
+========================================================= */
+
+#publications .pub-category {
+  color: #087b78;
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin-top: 40px;
+  margin-bottom: 24px;
+}
+
+/* Publication lists */
+
+#publications .pub-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: publication;
+}
+
+/* Individual publication */
+
+#publications .pub-list li {
+  position: relative;
+  counter-increment: publication;
+  padding-left: 42px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e2e8ee;
+  font-size: 18px;
+  line-height: 1.8;
+  color: #263746;
+  overflow-wrap: anywhere;
+}
+
+/* Automatic numbering [1], [2], [3] */
+
+#publications .pub-list li::before {
+  content: "[" counter(publication) "]";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* Roman numbering for manuscripts */
+
+#publications .roman-list li::before {
+  content: "[" counter(publication, lower-roman) "]";
+}
+
+/* Remove the last separator */
+
+#publications .pub-list li:last-child {
+  border-bottom: none;
+}
+
+/* Rayan's name */
+
+#publications strong {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+/* Journal and conference names */
+
+#publications em {
+  font-style: italic;
+}
+
+/* Clickable references */
+
+#publications a {
+  color: #087b78;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+#publications a:hover,
+#publications a:focus-visible {
+  color: #b87333;
+  text-decoration: underline;
+}
+
+/* Additional publication information */
+
+#publications .pub-note {
+  color: #667788;
+  font-size: 0.95em;
+}
+
+/* Mobile devices */
+
+@media (max-width: 768px) {
+
+  #publications .pub-category {
+    font-size: 1.3rem;
+    margin-top: 30px;
+    margin-bottom: 18px;
+  }
+
+  #publications .pub-list li {
+    font-size: 16px;
+    line-height: 1.7;
+    padding-left: 32px;
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+  }
+
+}
+
+    /* =========================================================
+       EXPERIENCE AND EDUCATION
+    ========================================================= */
+
+   /* =========================================================
+   PROFESSIONAL AND RESEARCH EXPERIENCE
+========================================================= */
+
+#experience .timeline-item {
+  display: grid;
+  grid-template-columns: 175px minmax(0, 1fr);
+  gap: 30px;
+  padding: 30px 0;
+  border-bottom: 1px solid #d9dee5;
+  align-items: start;
+}
+
+/* Dates */
+
+#experience .timeline-date {
+  color: var(--copper);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* Position titles */
+
+#experience .timeline-item h3 {
+  color: var(--navy);
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  line-height: 1.4;
+}
+
+/* Institutions and companies */
+
+#experience .experience-institution {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 5px 0;
+  line-height: 1.6;
+}
+
+/* Laboratory and collaborations */
+
+#experience .experience-lab {
+  font-size: 17px;
+  margin: 0 0 6px 0;
+  line-height: 1.6;
+}
+
+/* Location */
+
+#experience .experience-location {
+  color: #64748b;
+  font-size: 16px;
+  margin: 6px 0 14px 0;
+}
+
+#experience .experience-location i {
+  color: var(--copper);
+  margin-right: 7px;
+}
+
+/* Experience descriptions */
+
+#experience .experience-description {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #374151;
+  margin: 12px 0 0 0;
+}
+
+/* Clickable links */
+
+#experience a {
+  color: #087b78;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+#experience a:hover,
+#experience a:focus-visible {
+  color: var(--copper);
+  text-decoration: underline;
+}
+
+/* Research outputs */
+
+#experience .experience-outputs {
+  margin-top: 15px;
+  font-size: 16px;
+  font-weight: 500;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+}
+
+#experience .experience-outputs i {
+  margin-right: 5px;
+  color: var(--copper);
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+
+  #experience .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 24px 0;
+  }
+
+  #experience .timeline-date {
+    font-size: 16px;
+  }
+
+  #experience .timeline-item h3 {
+    font-size: 20px;
+  }
+
+  #experience .experience-institution {
+    font-size: 17px;
+  }
+
+  #experience .experience-description,
+  #experience .experience-lab {
+    font-size: 16px;
+  }
+
+}
+/* =========================================================
+   EDUCATION
+========================================================= */
+
+#education .timeline-item {
+  display: grid;
+  grid-template-columns: 175px minmax(0, 1fr);
+  gap: 30px;
+  padding: 30px 0;
+  border-bottom: 1px solid #d9dee5;
+  align-items: start;
+}
+
+/* Dates */
+
+#education .timeline-date {
+  color: var(--copper);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* Degree titles */
+
+#education .timeline-item h3 {
+  color: var(--navy);
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  line-height: 1.4;
+}
+
+/* Universities and faculties */
+
+#education .education-institution {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 5px 0;
+  line-height: 1.6;
+}
+
+/* Location */
+
+#education .education-location {
+  color: #64748b;
+  font-size: 16px;
+  margin: 6px 0 14px 0;
+}
+
+#education .education-location i {
+  color: var(--copper);
+  margin-right: 7px;
+}
+
+/* Degree details */
+
+#education .education-detail {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #374151;
+  margin: 6px 0;
+}
+
+/* Academic distinctions */
+
+#education .education-distinction {
+  font-size: 17px;
+  color: var(--navy);
+  font-weight: 600;
+  margin: 10px 0;
+}
+
+#education .education-distinction i {
+  color: var(--copper);
+  margin-right: 7px;
+}
+
+/* Thesis */
+
+#education .education-thesis {
+  font-size: 17px;
+  color: #374151;
+  line-height: 1.8;
+  margin: 10px 0 0 0;
+}
+
+#education .education-thesis strong {
+  color: var(--navy);
+}
+
+/* Clickable links */
+
+#education a {
+  color: #087b78;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+#education a:hover,
+#education a:focus-visible {
+  color: var(--copper);
+  text-decoration: underline;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+
+  #education .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 24px 0;
+  }
+
+  #education .timeline-date {
+    font-size: 16px;
+  }
+
+  #education .timeline-item h3 {
+    font-size: 20px;
+  }
+
+  #education .education-institution {
+    font-size: 17px;
+  }
+
+  #education .education-detail,
+  #education .education-distinction,
+  #education .education-thesis {
+    font-size: 16px;
+  }
+
+}
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+
+    footer {
+
+      padding: 25px;
+
+      text-align: center;
+
+      background: var(--navy);
+
+      color: white;
+
+      font-size: 15px;
+
+    }
+
+
+
+    /* =========================================================
+       RESPONSIVE DESIGN
+    ========================================================= */
+
+    @media (max-width: 900px) {
+
+      nav {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        padding: 20px 30px;
+
+      }
+
+
+
+      nav .name {
+
+        margin-bottom: 15px;
+
+      }
+
+
+
+      nav a {
+
+        display: inline-block;
+
+        margin: 5px 15px 5px 0;
+
+      }
+
+
+
+      .container {
+
+        flex-direction: column;
+
+      }
+
+
+
+      .sidebar {
+
+        width: 100%;
+
+        min-height: auto;
+
+      }
+
+
+
+      .photo {
+
+        max-width: 220px;
+
+        height: 270px;
+
+      }
+
+
+
+      .main {
+
+        padding: 45px 30px;
+
+      }
+
+
+
+      .timeline-item {
+
+        grid-template-columns: 1fr;
+
+        gap: 8px;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+
+<body>
+
+
+
+<!-- =========================================================
+     NAVIGATION
+========================================================= -->
+
+<nav>
+
+  <div class="name">
+
+    Rayan Ajeeb
+
+  </div>
+
+
+
+  <div>
+
+    <a
+      href="#"
+      onclick="showPage('about')"
+    >
+      About
+    </a>
+
+
+    <a
+      href="#"
+      onclick="showPage('research')"
+    >
+      Research
+    </a>
+
+
+    <a
+      href="#"
+      onclick="showPage('publications')"
+    >
+      Publications
+    </a>
+
+
+    <a
+      href="#"
+      onclick="showPage('experience')"
+    >
+      Experience
+    </a>
+
+
+    <a
+      href="#"
+      onclick="showPage('education')"
+    >
+      Education
+    </a>
+
+
+    <a
+      href="#"
+      onclick="showPage('cv')"
+    >
+      CV
+    </a>
+
+
+    <a
+      href="#"
+      onclick="showPage('contact')"
+    >
+      Contact
+    </a>
+
+  </div>
+
+</nav>
+
+
+
+<!-- =========================================================
+     MAIN CONTAINER
+========================================================= -->
+
+<div class="container">
+
+
+
+  <!-- =======================================================
+       SIDEBAR
+  ======================================================== -->
+
+  <aside class="sidebar">
+
+
+    <img
+      src="profile.jpg"
+      alt="Rayan Ajeeb"
+      class="photo"
+    >
+
+
+
+    <h2>
+
+      Rayan Ajeeb
+
+    </h2>
+
+
+
+    <p class="sidebar-description">
+
+      Young Researcher in Mechanical Engineering,
+      specializing in elastohydrodynamics,
+      tribology, and interface mechanics.
+
+    </p>
+
+
+
+    <div class="profile-info">
+
+
+      <p>
+
+        <i class="fa-solid fa-location-dot"></i>
+
+        Ljubljana, Slovenia
+
+      </p>
+
+
+
+      <p>
+
+        <i class="fa-solid fa-building-columns"></i>
+
+        University of Ljubljana
+
+      </p>
+
+
+
+      <p>
+
+        <i class="fa-solid fa-graduation-cap"></i>
+
+        <a
+          href="https://scholar.google.com/citations?user=SVteey0AAAAJ&hl=en"
+          target="_blank"
+        >
+
+          Google Scholar
+
+        </a>
+
+      </p>
+
+
+
+    </div>
+
+
+  </aside>
+
+
+
+  <!-- =======================================================
+       MAIN CONTENT
+  ======================================================== -->
+
+  <main class="main">
+
+
+
+    <!-- =====================================================
+         ABOUT
+    ====================================================== -->
+
+    <div
+      id="about"
+      class="hero page"
+    >
+
+
+      <h1>
+
+        About
+
+      </h1>s
+
+
+
+      <p>
+     
+        I am a Young Researcher at the   <a
+          href="https://www.uni-lj.si/en"
+          target="_blank"
+        >
+          University of Ljubljana
+        </a>,
+
+        Faculty of Mechanical Engineering, where I conduct my research at the
+
+        Laboratory for Tribology and Interface Nanotechnology
+
+        under the supervision of
+
+        Sr. Res. Assoc. Tomaž Požar
+
+        and
+
+        Prof. Mitjan Kalin.
+
+        My primary research field is elastohydrodynamics, with a focus on the
+        mechanics and tribology of lubricated contacts.
+
+      </p>
+
+
+
+      <p>
+
+        I am originally from Lebanon and hold two master's degrees in
+        mechanical engineering.
+
+        I earned my first master's degree in Mechanical Engineering,
+        specializing in Mechanical Construction, from the
+
+        <a
+          href="https://www.ul.edu.lb/"
+          target="_blank"
+        >
+          Lebanese University
+        </a>,
+
+        Faculty of Engineering, in 2018.
+
+        My master's thesis focused on
+
+        <em>
+          Fatigue Life Prediction Modelling of Steel under Random Loads
+        </em>.
+
+        Following graduation, I worked for four years in industry as a
+        mechanical design engineer.
+
+      </p>
+
+
+
+      <p>
+
+        In 2022, I obtained a second master's degree in Computational Mechanics
+        from the Lebanese University, in collaboration with Østfold University
+        College in Norway and Amity University Dubai.
+
+        My research focused on electromechanical systems and the core-loss
+        properties of materials under the mentorship of Dr. Mervat Madi and
+        Dr. Olav Aaker.
+
+      </p>
+
+
+
+      <p>
+
+        Since the beginning of 2023, my research has focused on
+        elastohydrodynamic lubrication and the behavior of lubricated
+        interfaces, combining mechanical modeling, experimental investigation,
+        and tribological analysis.
+
+      </p>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         RESEARCH
+    ====================================================== -->
+
+    <section
+      id="research"
+      class="page"
+    >
+
+
+      <h2>
+
+        Research Interests
+
+      </h2>
+
+
+
+      <div class="keywords">
+
+
+        <span>
+
+          Elastohydrodynamic Lubrication
+
+        </span>
+
+
+
+        <span>
+
+          Tribology
+
+        </span>
+
+
+
+        <span>
+
+          Interface Mechanics
+
+        </span>
+
+
+
+        <span>
+
+          Lubricated Contacts
+
+        </span>
+
+
+
+        <span>
+
+          Contact Mechanics
+
+        </span>
+
+
+
+        <span>
+
+          Computational Mechanics
+
+        </span>
+
+
+
+        <span>
+
+          Mechanical Design
+
+        </span>
+
+
+
+        <span>
+
+          Material Properties
+
+        </span>
+
+
+      </div>
+
+
+
+      <h2 style="margin-top: 50px;">
+
+        Research Projects
+
+      </h2>
+
+
+
+      <div class="project">
+
+
+        <h3>
+
+          Elastohydrodynamic Lubrication
+
+          <a
+            href="#"
+            class="see-more"
+          >
+
+            see more
+
+          </a>
+
+        </h3>
+
+
+      </div>
+
+
+
+      <div class="project">
+
+
+        <h3>
+
+          Tribology and Lubricated Interfaces
+
+          <a
+            href="#"
+            class="see-more"
+          >
+
+            see more
+
+          </a>
+
+        </h3>
+
+
+      </div>
+
+
+
+      <div class="project">
+
+
+        <h3>
+
+          Computational and Experimental Contact Mechanics
+
+          <a
+            href="#"
+            class="see-more"
+          >
+
+            see more
+
+          </a>
+
+        </h3>
+
+
+      </div>
+
+
+    </section>
+
+
+
+    <!-- =====================================================
+         PUBLICATIONS
+    ====================================================== -->
+
+   <!-- =====================================================
+     PUBLICATIONS
+====================================================== -->
+
+<section id="publications" class="page">
+
+  <h2>Publications</h2>
+
+  <p>
+    A complete list of publications is available on
+    <a href="https://scholar.google.com/citations?user=SVteey0AAAAJ&amp;hl=en"
+       target="_blank"
+       rel="noopener noreferrer">Google Scholar</a>.
+  </p>
+
+
+  <!-- ===================================================
+       PEER-REVIEWED JOURNAL ARTICLES
+  ==================================================== -->
+
+  <h3 class="pub-category">
+    Peer-Reviewed Journal Articles
+  </h3>
+
+  <ol class="pub-list">
+
+    <!-- Journal Article 1 -->
+
+    <li>
+      <strong>Ajeeb R</strong>, Požar T and Kalin M,
+      The mechanism and the parameters influencing friction
+      and film thickness for single-surface boundary slip
+      in thermal EHL contacts,
+      <em>Tribology International</em>,
+      2027;226:112719.
+      <span class="pub-note">
+        (Published online in 2026).
+      </span>
+      <a href="https://doi.org/10.1016/j.triboint.2026.112719"
+         target="_blank"
+         rel="noopener noreferrer">
+        DOI:10.1016/j.triboint.2026.112719</a>.
+    </li>
+
+
+    <!-- Journal Article 2 -->
+
+    <li>
+      <strong>Ajeeb R</strong>, Polajnar M and Kalin M,
+      Two-surface slip in EHL contacts: Influence on film
+      thickness and friction,
+      <em>Tribology International</em>,
+      2026;221:112047.
+      <a href="https://doi.org/10.1016/j.triboint.2026.112047"
+         target="_blank"
+         rel="noopener noreferrer">
+        DOI:10.1016/j.triboint.2026.112047</a>.
+    </li>
+
+
+    <!-- Journal Article 3 -->
+
+    <li>
+      <strong>Ajeeb R</strong>, Polajnar M and Kalin M,
+      Decoupling the Effects of Shear Thinning and Thermal
+      Softening on EHL Film Thickness and Friction,
+      <em>Lubricants</em>,
+      2026;14(11):417.
+      <a href="https://doi.org/10.3390/lubricants14110417"
+         target="_blank"
+         rel="noopener noreferrer">
+        DOI:10.3390/lubricants14110417</a>.
+    </li>
+
+
+    <!-- Journal Article 4 -->
+
+    <li>
+      <strong>Ajeeb R</strong>, Madi M, Aaker O, Ntantis EL,
+      Srayeddin R and Bou Ghader H,
+      Computational investigation of amorphous core
+      materials in electromagnetic induction systems
+      using power transformers,
+      <em>
+        Proceedings of the Institution of Mechanical Engineers,
+        Part C: Journal of Mechanical Engineering Science
+      </em>,
+      2026;240(12):4276–4289.
+      <a href="https://doi.org/10.1177/09544062261423243"
+         target="_blank"
+         rel="noopener noreferrer">
+        DOI:10.1177/09544062261423243</a>.
+    </li>
+
+  </ol>
+
+
+  <!-- ===================================================
+       MANUSCRIPTS IN PREPARATION
+  ==================================================== -->
+
+  <h3 class="pub-category">
+    Manuscripts in Preparation
+  </h3>
+
+  <ol class="pub-list roman-list">
+
+    <li>
+      Nasser K, <strong>Ajeeb R</strong> and Kalin M,
+      Integrated Finite-Element Thermal Modelling of Coated
+      and Uncoated Surfaces in Dry Contacts,
+      <span class="pub-note">
+        Manuscript in preparation; intended journal:
+      </span>
+      <em>Tribology International</em>.
+    </li>
+
+  </ol>
+
+
+  <!-- ===================================================
+       CONFERENCE PUBLICATIONS AND PRESENTATIONS
+  ==================================================== -->
+
+  <h3 class="pub-category">
+    Conference Publications and Presentations
+  </h3>
+
+  <ol class="pub-list">
+
+    <!-- Conference 1 -->
+
+    <li>
+      <strong>Ajeeb R</strong>, Požar T, Polajnar M
+      and Kalin M,
+      EHD model with lubricant slip on slower and
+      faster surface,
+      <em>World Tribology Congress 2026</em>,
+      Rio de Janeiro, Brazil, September 2026.
+      <span class="pub-note">
+        Co-authored oral contribution; presented
+        by M. Polajnar.
+      </span>
+      <a href="https://wtc2026.org/program/detailed/show.php?sigla=04"
+         target="_blank"
+         rel="noopener noreferrer">
+        Conference programme</a>.
+    </li>
+
+
+    <!-- Conference 2 -->
+
+    <li>
+      <strong>Ajeeb R</strong>, Polajnar M and Kalin M,
+      Two-surface slip in EHL contacts: controlling
+      friction reduction without film loss,
+      <em>
+        SLOTRIB 2026: Conference on Tribology
+        and Green Mobility
+      </em>,
+      8 June 2026, Hotel Slovenija, Portorož:
+      Slovenian Society for Tribology, 2026, pp. 1–10.
+      <a href="https://plus.cobiss.net/cobiss/si/en/bib/286447107"
+         target="_blank"
+         rel="noopener noreferrer">
+        COBISS.SI-ID: 286447107</a>.
+    </li>
+
+
+    <!-- Conference 3 -->
+
+    <li>
+      <strong>Ajeeb R</strong>, Požar T and Kalin M,
+      Optimizing EHL performance with slip conditions,
+      <em>79th STLE Annual Meeting &amp; Exhibition</em>,
+      Atlanta, 18–22 May 2025.
+      <a href="https://plus.cobiss.net/cobiss/si/en/bib/243761923"
+         target="_blank"
+         rel="noopener noreferrer">
+        COBISS.SI-ID: 243761923</a>.
+    </li>
+
+
+    <!-- Conference 4 -->
+
+    <li>
+      <strong>Ajeeb R</strong>, Požar T and Kalin M,
+      Evaluating slip effects in elastohydrodynamic
+      lubrication: insights from Navier–Stokes equations,
+      <em>49th Leeds–Lyon Symposium on Tribology</em>,
+      Lyon, France, 2–4 September 2024.
+      <span class="pub-note">
+        (Conference contribution).
+      </span>
+      <a href="https://plus.cobiss.net/cobiss/si/en/bib/218507011"
+         target="_blank"
+         rel="noopener noreferrer">
+        COBISS.SI-ID: 218507011</a>.
+    </li>
+
+
+    <!-- Conference 5 -->
+
+    <li>
+      <strong>Ajeeb R</strong>, Požar T and Kalin M,
+      Elastohydrodynamic lubrication under slip conditions:
+      Navier–Stokes, FSI and Spikes equation approach,
+      <em>
+        SLOTRIB 2024: Conference on Tribology,
+        Lubricants and Green Technologies
+      </em>,
+      10 June 2024, Portorož: Slovenian Society
+      for Tribology, 2024, pp. 1–10.
+      <a href="https://plus.cobiss.net/cobiss/si/en/bib/201825283"
+         target="_blank"
+         rel="noopener noreferrer">
+        COBISS.SI-ID: 201825283</a>.
+    </li>
+
+
+    <!-- Conference 6 -->
+
+    <li>
+      <strong>Ajeeb R</strong>, Madi M, Aaker O,
+      Ntantis E and Rahi M,
+      Analytical study of the application of the
+      amorphous core material 2605HB1M to reduce
+      core loss in electromagnetic induction motors,
+      <em>
+        IEEE International Conference on Electrical
+        and Computing Technologies and Applications
+        (ICECTA)
+      </em>,
+      2022, pp. 201–206.
+      <a href="https://doi.org/10.1109/ICECTA57148.2022.9990362"
+         target="_blank"
+         rel="noopener noreferrer">
+        DOI:10.1109/ICECTA57148.2022.9990362</a>.
+    </li>
+
+  </ol>
+
+</section>
+    <!-- =====================================================
+         EXPERIENCE
+    ====================================================== -->
+
+  <!-- =====================================================
+     PROFESSIONAL AND RESEARCH EXPERIENCE
+====================================================== -->
+
+<section id="experience" class="page">
+
+  <h2>Professional and Research Experience</h2>
+
+
+  <!-- ===================================================
+       DOCTORAL RESEARCHER
+  ==================================================== -->
+
+  <div class="timeline-item">
+
+    <div class="timeline-date">
+      03/2023 – Present
+    </div>
+
+    <div>
+
+      <h3>
+        Doctoral Researcher (Young Researcher)
+      </h3>
+
+      <p class="experience-institution">
+
+        <a href="https://www.uni-lj.si/en"
+           target="_blank"
+           rel="noopener noreferrer">University of Ljubljana</a>,
+
+        <a href="https://www.fs.uni-lj.si/en/"
+           target="_blank"
+           rel="noopener noreferrer">Faculty of Mechanical Engineering</a>
+
+      </p>
+
+      <p class="experience-lab">
+
+        <a href="https://www.tint.fs.uni-lj.si/en/"
+           target="_blank"
+           rel="noopener noreferrer">
+          Laboratory for Tribology and Interface Nanotechnology
+        </a>
+
+      </p>
+
+      <p class="experience-location">
+        <i class="fa-solid fa-location-dot"
+           aria-hidden="true"></i>
+        Ljubljana, Slovenia
+      </p>
+
+      <p class="experience-description">
+        Develop and validate physics-based multiphysics
+        models coupling elastic deformation, heat transfer
+        and non-Newtonian fluid flow through fluid–structure
+        interaction (FSI) and thermal coupling, with
+        applications to thermal elastohydrodynamic
+        lubrication (TEHL).
+      </p>
+
+      <p class="experience-description">
+        Implement custom constitutive and interfacial slip
+        laws in ANSYS Fluent using C-based user-defined
+        functions (UDFs). Perform model verification,
+        validation and sensitivity studies.
+      </p>
+
+      <p class="experience-description">
+        Identified mechanisms governing the competing
+        effects of shear thinning, thermal softening and
+        interfacial slip on friction and lubricant film
+        formation.
+      </p>
+
+      <div class="experience-outputs">
+
+        <a href="https://www.tint.fs.uni-lj.si/en/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <i class="fa-solid fa-flask"
+             aria-hidden="true"></i>
+          Research laboratory
+
+        </a>
+
+        <a href="https://scholar.google.com/citations?user=SVteey0AAAAJ&amp;hl=en"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <i class="fa-solid fa-graduation-cap"
+             aria-hidden="true"></i>
+          Research publications
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================
+       MASTER'S RESEARCH PROJECT
+  ==================================================== -->
+
+  <div class="timeline-item">
+
+    <div class="timeline-date">
+      02/2022 – 09/2022
+    </div>
+
+    <div>
+
+      <h3>
+        Master’s Research Project
+      </h3>
+
+      <p class="experience-institution">
+
+        <a href="https://www.ul.edu.lb/"
+           target="_blank"
+           rel="noopener noreferrer">Lebanese University</a>,
+
+        <a href="https://www.ul.edu.lb/en/colleges-faculties-details/343/Faculty-of-Engineering"
+           target="_blank"
+           rel="noopener noreferrer">Faculty of Engineering</a>
+
+      </p>
+
+      <p class="experience-location">
+
+        <i class="fa-solid fa-location-dot"
+           aria-hidden="true"></i>
+        Beirut, Lebanon
+
+      </p>
+
+      <p class="experience-lab">
+
+        In collaboration with
+
+        <a href="https://www.hiof.no/english/"
+           target="_blank"
+           rel="noopener noreferrer">Østfold University College</a>
+        (Norway) and
+
+        <a href="https://amityuniversity.ae/"
+           target="_blank"
+           rel="noopener noreferrer">Amity University Dubai</a>
+        (UAE).
+
+      </p>
+
+      <p class="experience-description">
+        Developed finite element models of electromagnetic
+        induction systems to predict magnetic core losses
+        under varying operating conditions. This research
+        resulted in an IEEE conference paper and a
+        peer-reviewed journal article.
+      </p>
+
+      <div class="experience-outputs">
+
+        <a href="https://doi.org/10.1109/ICECTA57148.2022.9990362"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <i class="fa-solid fa-file-lines"
+             aria-hidden="true"></i>
+          IEEE Conference Paper
+
+        </a>
+
+        <a href="https://doi.org/10.1177/09544062261423243"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <i class="fa-solid fa-book-open"
+             aria-hidden="true"></i>
+          Journal Article
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================
+       FARHAT BAKERY EQUIPMENT
+  ==================================================== -->
+
+  <div class="timeline-item">
+
+    <div class="timeline-date">
+      09/2019 – 09/2022
+    </div>
+
+    <div>
+
+      <h3>
+        Mechanical Design Engineer
+      </h3>
+
+      <p class="experience-institution">
+
+        <a href="https://farhatbakery.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+          Farhat Bakery Equipment
+        </a>
+
+      </p>
+
+      <p class="experience-location">
+
+        <i class="fa-solid fa-location-dot"
+           aria-hidden="true"></i>
+        Beirut, Lebanon
+
+      </p>
+
+      <p class="experience-description">
+        Designed and developed industrial food-processing
+        machinery and bakery production systems. Managed
+        engineering projects from concept through
+        implementation, optimising mechanical designs,
+        manufacturing processes and costs.
+      </p>
+
+      <div class="experience-outputs">
+
+        <a href="https://farhatbakery.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <i class="fa-solid fa-arrow-up-right-from-square"
+             aria-hidden="true"></i>
+          Company website
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================
+       ALBERT MASSAAD SARL
+  ==================================================== -->
+
+  <div class="timeline-item">
+
+    <div class="timeline-date">
+      08/2018 – 08/2019
+    </div>
+
+    <div>
+
+      <h3>
+        Mechanical Design Engineer
+      </h3>
+
+      <p class="experience-institution">
+
+        <a href="https://www.albertmassaad.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+          Albert Massaad SARL
+        </a>
+
+      </p>
+
+      <p class="experience-location">
+
+        <i class="fa-solid fa-location-dot"
+           aria-hidden="true"></i>
+        Beirut, Lebanon
+
+      </p>
+
+      <p class="experience-description">
+        Designed mobile shelving and compact storage
+        systems, optimising structural performance,
+        manufacturing efficiency and ease of assembly.
+      </p>
+
+      <div class="experience-outputs">
+
+        <a href="https://www.albertmassaad.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <i class="fa-solid fa-arrow-up-right-from-square"
+             aria-hidden="true"></i>
+          Company website
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+    <!-- =====================================================
+         EDUCATION
+    ====================================================== -->
+
+   <!-- =====================================================
+     EDUCATION
+====================================================== -->
+
+<section id="education" class="page">
+
+  <h2>Education</h2>
+
+
+  <!-- ===================================================
+       PhD IN MECHANICAL ENGINEERING
+  ==================================================== -->
+
+  <div class="timeline-item">
+
+    <div class="timeline-date">
+      03/2023 – Present
+    </div>
+
+    <div>
+
+      <h3>
+        PhD in Mechanical Engineering
+      </h3>
+
+      <p class="education-institution">
+
+        <a href="https://www.uni-lj.si/en"
+           target="_blank"
+           rel="noopener noreferrer">University of Ljubljana</a>,
+
+        <a href="https://www.fs.uni-lj.si/en/"
+           target="_blank"
+           rel="noopener noreferrer">Faculty of Mechanical Engineering</a>
+
+      </p>
+
+      <p class="education-location">
+
+        <i class="fa-solid fa-location-dot"
+           aria-hidden="true"></i>
+        Ljubljana, Slovenia
+
+      </p>
+
+      <p class="education-detail">
+        <strong>Status:</strong>
+        In progress, with an additional doctoral year
+        in the 2026/2027 academic year.
+      </p>
+
+      <p class="education-detail">
+        <strong>Research area:</strong>
+        Elastohydrodynamic lubrication, tribology,
+        interfacial slip and multiphysics modelling.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================
+       MASTER'S DEGREE IN COMPUTATIONAL MECHANICS
+  ==================================================== -->
+
+  <div class="timeline-item">
+
+    <div class="timeline-date">
+      2021 – 2022
+    </div>
+
+    <div>
+
+      <h3>
+        Master’s Degree in Computational Mechanics
+      </h3>
+
+      <p class="education-institution">
+
+        <a href="https://www.ul.edu.lb/"
+           target="_blank"
+           rel="noopener noreferrer">Lebanese University</a>,
+
+        <a href="https://www.ul.edu.lb/en/colleges-faculties-details/343/Faculty-of-Engineering"
+           target="_blank"
+           rel="noopener noreferrer">Faculty of Engineering</a>
+
+      </p>
+
+      <p class="education-location">
+
+        <i class="fa-solid fa-location-dot"
+           aria-hidden="true"></i>
+        Beirut, Lebanon
+
+      </p>
+
+      <p class="education-distinction">
+
+        <i class="fa-solid fa-award"
+           aria-hidden="true"></i>
+        With distinction (85/100)
+
+      </p>
+
+      <p class="education-detail">
+
+        Research conducted in collaboration with
+
+        <a href="https://www.hiof.no/english/"
+           target="_blank"
+           rel="noopener noreferrer">Østfold University College</a>
+        (Norway) and
+
+        <a href="https://amityuniversity.ae/"
+           target="_blank"
+           rel="noopener noreferrer">Amity University Dubai</a>
+        (UAE).
+
+      </p>
+
+      <p class="education-detail">
+        <strong>Research area:</strong>
+        Computational modelling of electromagnetic
+        induction systems and magnetic core losses.
+      </p>
+
+      <p class="education-detail">
+        <strong>Mentors:</strong>
+        Dr. Mervat Madi and Dr. Olav Aaker.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================
+       DIPLOMA IN MECHANICAL ENGINEERING
+  ==================================================== -->
+
+  <div class="timeline-item">
+
+    <div class="timeline-date">
+      2013 – 2018
+    </div>
+
+    <div>
+
+      <h3>
+        Diploma in Mechanical Engineering
+      </h3>
+
+      <p class="education-institution">
+
+        <a href="https://www.ul.edu.lb/"
+           target="_blank"
+           rel="noopener noreferrer">Lebanese University</a>,
+
+        <a href="https://www.ul.edu.lb/en/colleges-faculties-details/343/Faculty-of-Engineering"
+           target="_blank"
+           rel="noopener noreferrer">Faculty of Engineering</a>
+
+      </p>
+
+      <p class="education-location">
+
+        <i class="fa-solid fa-location-dot"
+           aria-hidden="true"></i>
+        Beirut, Lebanon
+
+      </p>
+
+      <p class="education-distinction">
+
+        <i class="fa-solid fa-award"
+           aria-hidden="true"></i>
+        With distinction (88/100)
+
+      </p>
+
+      <p class="education-detail">
+        <strong>Qualification:</strong>
+        Master’s-level engineering diploma.
+      </p>
+
+      <p class="education-detail">
+        <strong>Specialisation:</strong>
+        Mechanical Construction.
+      </p>
+
+      <p class="education-thesis">
+        <strong>Thesis:</strong>
+        <em>
+          Fatigue Life Prediction Modelling of Steel
+          under Random Loads.
+        </em>
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+    <!-- =====================================================
+         CV
+    ====================================================== -->
+
+    <section
+      id="cv"
+      class="page"
+    >
+
+
+      <h2>
+
+        CV
+
+      </h2>
+
+
+
+      <p>
+
+        My full academic CV is available here:
+
+        <i class="fa-solid fa-file-pdf"></i>
+
+        <a
+          href="CV_Rayan_Ajeeb.pdf"
+          target="_blank"
+        >
+
+          Download CV
+
+        </a>.
+
+      </p>
+
+
+    </section>
+
+
+
+    <!-- =====================================================
+         CONTACT
+    ====================================================== -->
+
+    <section
+      id="contact"
+      class="page"
+    >
+
+
+      <h2>
+
+        Contact
+
+      </h2>
+
+
+
+      <p>
+
+        <i class="fa-solid fa-location-dot"></i>
+
+        <strong>
+
+          University of Ljubljana
+
+        </strong>
+
+        <br>
+
+        Faculty of Mechanical Engineering
+
+        <br>
+
+        Laboratory for Tribology and Interface Nanotechnology
+
+        <br>
+
+        Ljubljana, Slovenia
+
+      </p>
+
+
+
+      <p>
+
+        <i class="fa-solid fa-graduation-cap"></i>
+
+        <a
+          href="https://scholar.google.com/citations?user=SVteey0AAAAJ&hl=en"
+          target="_blank"
+        >
+
+          Google Scholar Profile
+
+        </a>
+
+      </p>
+
+
+    </section>
+
+
+  </main>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+  © 2026 Rayan Ajeeb
+
+</footer>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+
+  function showPage(pageId) {
+
+
+    const pages =
+      document.querySelectorAll('.page');
+
+
+    pages.forEach(
+
+      page =>
+        page.classList.remove('active')
+
+    );
+
+
+    document
+      .getElementById(pageId)
+      .classList
+      .add('active');
+
+
+    window.scrollTo(0, 0);
+
+
+  }
+
+
+
+  showPage('about');
+
+
+</script>
+
+
+
+</body>
+
+</html>
+```
