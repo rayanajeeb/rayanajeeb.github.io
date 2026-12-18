@@ -16,7 +16,7 @@
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
   >
 
-
+   
   <style>
 
     /* =========================================================
@@ -960,7 +960,15 @@ border: none;
       }
 
     }
+/* Hide profile photo outside About on mobile */
 
+@media (max-width: 900px) {
+
+  body:not(.about-page) .sidebar .photo {
+    display: none;
+  }
+
+}
   </style>
 
 </head>
@@ -2319,37 +2327,28 @@ border: none;
 
 <script>
 
-
   function showPage(pageId) {
 
+    const pages = document.querySelectorAll('.page');
 
-    const pages =
-      document.querySelectorAll('.page');
+    pages.forEach(page => {
+      page.classList.remove('active');
+    });
 
+    document.getElementById(pageId)
+            .classList.add('active');
 
-    pages.forEach(
-
-      page =>
-        page.classList.remove('active')
-
+    // Show profile photo only on About for mobile
+    document.body.classList.toggle(
+      'about-page',
+      pageId === 'about'
     );
-
-
-    document
-      .getElementById(pageId)
-      .classList
-      .add('active');
-
 
     window.scrollTo(0, 0);
 
-
   }
 
-
-
   showPage('about');
-
 
 </script>
 
