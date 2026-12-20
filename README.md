@@ -1,48 +1,37 @@
-# Rayan Ajeeb — Professional Engineering Portfolio
+# Rayan Ajeeb — Computational Engineering Portfolio V2
 
-**Development status:** Portfolio V2 is a draft. The production website is not updated until the development pull request is explicitly approved and merged.
+**Development draft.** Existing production site is unchanged until explicit approval and an authorised merge.
 
-- **Live website:** https://rayanajeeb.github.io/
-- **Development branch:** `development/portfolio-v2`
-- **Review:** https://github.com/rayanajeeb/rayanajeeb.github.io/pull/1
-- **Baseline production commit:** `4c010b7829a0b2ae52e1b73a1d0d3e62d1421f6a`
+- Production: https://rayanajeeb.github.io/
+- Development: `development/portfolio-v2`
+- Review: https://github.com/rayanajeeb/rayanajeeb.github.io/pull/1
+- Recovery baseline: `4c010b7829a0b2ae52e1b73a1d0d3e62d1421f6a`
+- Implementation, testing and rollback: [REVIEW_REPORT.md](REVIEW_REPORT.md)
 
-## Purpose
+## Architecture
 
-This personal portfolio presents mechanical engineering, computational mechanics, multiphysics modelling, research publications and the EHL Studio scientific software development project. It is designed as a lightweight GitHub Pages website.
+Static, accessible, framework-free HTML/CSS and minimal menu JavaScript compatible with the existing GitHub Pages root site.
 
-## Structure
-
-| Path | Content |
+| URL | Page |
 | --- | --- |
-| `index.html` | Homepage and selected work |
-| `research/index.html` | Research areas and scientific contributions |
-| `portfolio/index.html` | Engineering project case studies |
-| `software/index.html` | EHL Studio overview |
-| `publications/index.html` | Scientific publications |
-| `experience/index.html` | Professional history |
-| `education/index.html` | Qualifications |
-| `cv/index.html` | CV download |
-| `contact/index.html` | Professional profiles and contact information |
-| `style.css` | Shared styles and responsive layouts |
-| `sitemap.xml`, `robots.txt`, `favicon.svg` | Discoverability and site assets |
+| `/` | Engineering-led homepage |
+| `/research/` | Original scientific contributions |
+| `/portfolio/` | Technical case studies |
+| `/software/` | EHL Studio |
+| `/publications/` | Scientific outputs |
+| `/experience/` | Engineering and research history |
+| `/education/` | Qualifications |
+| `/cv/` | PDF curriculum vitae |
+| `/contact/` | Verified university email and professional profiles |
 
-## Local preview
+## Preview (Windows)
 
-The site uses static HTML and CSS and does not require a build system. From the repository root, start a local server with:
+Download the newest `portfolio-v2-complete` artifact from the [development verification workflow](https://github.com/rayanajeeb/rayanajeeb.github.io/actions/workflows/portfolio-review.yml). Unzip the website ZIP inside the artifact. Double-click `preview-windows.bat`. Python 3 is required; the launcher starts a local HTTP server at `http://127.0.0.1:8765/` and opens your browser.
 
-```bash
-python -m http.server 8000
-```
+Alternatively, from the website root run `python -m http.server 8765 --bind 127.0.0.1` and navigate to the same URL. Root-relative links require an HTTP server rather than `file://` browsing.
 
-Open `http://localhost:8000/` to inspect the site. Serving the files over HTTP is preferable to opening `index.html` directly because the pages use root-relative links such as `/style.css`.
+## Verification
 
-## Release verification — outstanding
+The development workflow renders all nine pages at 1440, 1280, 768, 390 and 320 px, runs keyboard/mobile navigation, axe accessibility, internal link, structured-data and asset checks, and packages the source plus screenshots and reports. Refer to the **latest** GitHub Actions run for actual pass/fail status. External websites may block automated HTTP probing; blocked links are not silently classified as reachable.
 
-The development branch still requires **actual browser-based** desktop and mobile inspection, keyboard/accessibility checks, external-link validation, and performance measurements. Existing source-level checks are not equivalent to those tests. Authentic screenshots, approved computational figures and software demonstrations are also needed to complete the technical evidence.
-
-Publication is not authorised by this README or by the presence of a mergeable pull request. **Do not merge or deploy before final approval.**
-
-## Confidentiality
-
-Do not publish proprietary industrial work, unpublished research data, solver source code or EHL Studio executables without appropriate clearance.
+No new paid services, analytics, backend dependencies, confidential datasets, executables or unpublished simulation fields are included. No change to production Pages configuration or to `main` is authorised.
