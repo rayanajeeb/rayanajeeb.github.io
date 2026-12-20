@@ -19,15 +19,19 @@ jobs:
       - name: Install browser and accessibility tools
         run: |
           npm install --no-save playwright @axe-core/playwright
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium firefox webkit
       - name: Validate source, internal links, metadata and assets
         run: python3 tests/static-review.py
+      - name: Review external hyperlink reachability
+        run: python3 tests/external-review.py
       - name: Start isolated local server
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/portfolio-http.log 2>&1 &
           sleep 2
       - name: Render and verify all nine pages at five widths
         run: node tests/site-review.mjs
+      - name: Verify Chromium Firefox and WebKit navigation
+        run: node tests/cross-browser.mjs
       - name: Package complete deployable website
         if: always()
         run: |
