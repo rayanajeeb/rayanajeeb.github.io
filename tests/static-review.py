@@ -9,7 +9,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ['', 'research', 'portfolio', 'software', 'publications', 'experience', 'education', 'cv', 'contact']
+PAGES = ['', 'research', 'portfolio', 'publications', 'experience', 'education', 'cv', 'contact']
 P = [ROOT / (p + '/index.html' if p else 'index.html') for p in PAGES]
 errors, warnings, checks = [], [], 0
 def check(ok, label):
@@ -100,6 +100,8 @@ try:
     expected={'https://rayanajeeb.github.io/'+(s+'/' if s else '') for s in PAGES}
     check(urls==expected,'Sitemap URLs mismatch')
 except Exception as e:check(False,'Sitemap XML parse: '+str(e))
+check(not (ROOT/'software').exists(),'Excluded product route must not be present')
+check(all('EHL' + ' Studio' not in f.read_text(encoding='utf-8') and '/soft' + 'ware/' not in f.read_text(encoding='utf-8') for f in P),'Excluded product name or route referenced in page content')
 check('Sitemap:' in (ROOT/'robots.txt').read_text(),'robots.txt sitemap')
 check((ROOT/'profile.jpg').read_bytes()[:3]==bytes.fromhex('ffd8ff'),'Portrait JPEG signature')
 check((ROOT/'CV_Rayan_Ajeeb.pdf').read_bytes()[:4]==b'%PDF','CV PDF signature')

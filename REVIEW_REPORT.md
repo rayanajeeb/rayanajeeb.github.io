@@ -9,7 +9,7 @@
 - Retained the approved headline, navy-and-copper design system and static multipage architecture.
 - Rebuilt the homepage around engineering capability, original research and software development; removed repetitive background and the old specific supervisor attribution because it could not be established as current.
 - Developed research and engineering case-study pages linking public outcomes to DOI records.
-- Strengthened EHL Studio's development-status disclosure and separated supported functionality from work in progress.
+- The owner excluded the dedicated product showcase from the portfolio; existing numerical modelling and software-development expertise remains.
 - Added an accessible direct university email, sourced from the University's public staff directory; linked GitHub, ORCID, Google Scholar and the laboratory profile.
 - Removed unrendered Font Awesome markup and avoided additional external font/script dependencies.
 - Added a conceptual EHL contact schematic, explicitly labelled as **not simulation data**.
@@ -28,9 +28,9 @@ The earlier audit used P1/P2/P3/P4 priority groups; subnumbers below are impleme
 | --- | --- | --- | --- |
 | P1-01 | Strong professional homepage and positioning | Implemented | Engineering-led hero and research/software narrative. |
 | P1-02 | Distinct engineering portfolio | Implemented / evidence partial | Technical case studies exist; numerical figures require clearance. |
-| P1-03 | EHL Studio flagship | Implemented / media partial | Development-status-accurate overview; real screenshots needed. |
+| P1-03 | Dedicated software product showcase | Removed at owner request | Out of scope for publication; general scientific programming expertise is retained. |
 | P1-04 | Original scientific contributions | Implemented | Mechanism-led research content and cited publications. |
-| P1-05 | Dedicated crawlable routes | Implemented | Nine static pages. |
+| P1-05 | Dedicated crawlable routes | Implemented | Eight static pages. |
 | P1-06 | Page metadata and SEO foundations | Implemented | Titles, descriptions, canonical, social tags, JSON-LD, sitemap, robots. |
 | P1-07 | Verified professional profile links | Partially implemented | Scholar, ORCID, GitHub and lab; LinkedIn URL not independently confirmed. |
 | P1-08 | Technical visual evidence | Partially implemented | Conceptual schematic only; genuine simulation figures needed. |
@@ -54,7 +54,7 @@ The earlier audit used P1/P2/P3/P4 priority groups; subnumbers below are impleme
 The branch contains:
 
 - `tests/static-review.py`: source-level page structure, local links/anchors, structured data, sitemap, resources and file signatures.
-- `tests/site-review.mjs`: actual Chromium rendering of **all nine pages** at **1440, 1280, 768, 390 and 320 px**, 45 full-page screenshots, no-horizontal-overflow checks, image/resource loading, page semantics, metadata, CV PDF bytes, mobile navigation, console errors and axe WCAG analysis.
+- `tests/site-review.mjs`: actual Chromium rendering of **all eight pages** at **1440, 1280, 768, 390 and 320 px**, 40 full-page screenshots, no-horizontal-overflow checks, image/resource loading, page semantics, metadata, CV PDF bytes, mobile navigation, console errors and axe WCAG analysis.
 - `tests/cross-browser.mjs`: Chromium/Firefox/WebKit page and menu smoke tests.
 - `tests/external-review.py`: best-effort public hyperlink reachability, separately reporting blocked/unconfirmed sources.
 
@@ -65,25 +65,23 @@ The branch contains:
 - Search Console ownership and search indexing: not performed.
 - Real-world email deliverability: a `mailto:` link opens the user's configured email application; actual sending is not tested.
 - Cross-device hardware, screen readers and third-party social preview platforms: not exhaustively tested.
-- Authentic software screenshots and approved numerical evidence: pending.
+- Approved numerical evidence: pending.
 - Official university contact was checked against a public staff directory; supervisor naming was removed rather than inferred.
 
 ## Consolidated authorised material requests
 
 | Priority | Exact material and clearance | Intended location | Format / recommended resolution | Purpose |
 | --- | --- | --- | --- | --- |
-| High | EHL Studio main-window screenshots, scrubbed of sensitive paths/results | `/software/` hero/gallery | PNG or WebP, native 1600–2400 px width | Demonstrate a real engineering tool rather than just describe it. |
 | High | Approved CFD pressure and film-thickness outputs, with axes/units/captions | `/research/#slip`, `/portfolio/#ehl` | Vector SVG or publication-quality PNG ≥2000 px width | Scientific evidence of modelling. |
 | High | Approved validation/convergence comparison graphs and benchmark citation | `/research/#verification`, `/portfolio/#verification` | SVG, PDF source or PNG ≥2000 px width | Demonstrate predictive credibility. |
 | High | Confirmation/update of website CV PDF (current committed PDF created 9 Dec 2026) | `/cv/`, homepage download | PDF, searchable text, preferably ≤5 MB | Ensure the offered CV is the final intended version. |
 | Medium | Authorised non-Newtonian/thermal comparison figure with permission to reproduce | `/research/#thermal` | SVG or PNG ≥2000 px width | Connect claims to published graphical evidence. |
-| Medium | EHL Studio GUI/results demonstration showing only publishable data | `/software/` | MP4/WebM at 1080p, captioned, 20–90 s | Make solver workflow tangible. |
 | Medium | Approved electromagnetic FEA figure, solver legend and publication context | `/portfolio/#electromagnetics` | PNG ≥1600 px width or vector SVG | Show breadth beyond tribology. |
 | Medium | Nonconfidential industrial CAD renders/photos with explicit reuse permission | `/portfolio/#industry` | PNG/WebP ≥1800×1200 px | Evidence of industrial design. |
 | Optional | Public LinkedIn profile URL to link, if desired | `/contact/`, structured data | Exact https profile link | Profile cross-linking without guessing identity. |
 | Optional | Current supervisor/mentor public wording, if names should be listed | `/research/` or `/education/` | Written approved names/titles | Avoid relying on an outdated biography. |
 | Optional | High-resolution approved portrait to replace existing | `/index.html` | JPG/WebP ≥1200×1500 px | Improve image sharpness on high-DPI screens. |
-| Optional | Approved portrait/branding image for social previews | Metadata shared across nine pages | PNG 1200×630 px | Better link-sharing cards. |
+| Optional | Approved portrait/branding image for social previews | Metadata shared across eight pages | PNG 1200×630 px | Better link-sharing cards. |
 
 No optional materials are needed for local navigation or site build.
 
@@ -95,7 +93,7 @@ Because the site uses root-relative URLs, **opening `index.html` via file:// is 
 
 ## Production deployment / rollback
 
-**Only after explicit approval:** Verify the latest development run and its screenshots, address all actual defects, recheck PR mergeability and merge PR #1 into `main` using GitHub's authorised workflow. GitHub Pages should then deploy from its existing production configuration, which this branch does not alter. Verify the public home page, all eight subpages, assets, CV, canonical URLs and contact link after deployment.
+**Only after explicit approval:** Verify the latest development run and its screenshots, address all actual defects, recheck PR mergeability and merge PR #1 into `main` using GitHub's authorised workflow. GitHub Pages should then deploy from its existing production configuration, which this branch does not alter. Verify the public home page, all seven subpages, assets, CV, canonical URLs and contact link after deployment.
 
 **Rollback:** In GitHub, revert the Portfolio V2 merge commit on `main` through a separate revert pull request, or restore the previously recorded production tree at `4c010b7829a0b2ae52e1b73a1d0d3e62d1421f6a` using the authorised Git workflow. Do not force-push `main` unless separately approved. After rollback, verify the existing public website and Github Pages status.
 

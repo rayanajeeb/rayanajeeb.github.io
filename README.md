@@ -17,7 +17,6 @@ Static, accessible, framework-free HTML/CSS and minimal menu JavaScript compatib
 | `/` | Engineering-led homepage |
 | `/research/` | Original scientific contributions |
 | `/portfolio/` | Technical case studies |
-| `/software/` | EHL Studio |
 | `/publications/` | Scientific outputs |
 | `/experience/` | Engineering and research history |
 | `/education/` | Qualifications |
@@ -32,6 +31,6 @@ Alternatively, from the website root run `python -m http.server 8765 --bind 127.
 
 ## Verification
 
-The development workflow renders all nine pages at 1440, 1280, 768, 390 and 320 px, runs keyboard/mobile navigation, axe accessibility, internal link, structured-data and asset checks, and packages the source plus screenshots and reports. Refer to the **latest** GitHub Actions run for actual pass/fail status. External websites may block automated HTTP probing; blocked links are not silently classified as reachable.
+The development workflow renders all eight pages at 1440, 1280, 768, 390 and 320 px, runs keyboard/mobile navigation, axe accessibility, internal link, structured-data and asset checks, and packages the source plus screenshots and reports. Refer to the **latest** GitHub Actions run for actual pass/fail status. External websites may block automated HTTP probing; blocked links are not silently classified as reachable.
 
 No new paid services, analytics, backend dependencies, confidential datasets, executables or unpublished simulation fields are included. No change to production Pages configuration or to `main` is authorised.

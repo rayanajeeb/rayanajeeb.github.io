@@ -28,14 +28,14 @@ jobs:
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/portfolio-http.log 2>&1 &
           sleep 2
-      - name: Render and verify all nine pages at five widths
+      - name: Render and verify all eight pages at five widths
         run: node tests/site-review.mjs
       - name: Verify Chromium Firefox and WebKit navigation
         run: node tests/cross-browser.mjs
       - name: Package complete deployable website
         if: always()
         run: |
-          zip -q -r portfolio-v2-complete.zip index.html research portfolio software publications experience education cv contact style.css assets favicon.svg robots.txt sitemap.xml profile.jpg CV_Rayan_Ajeeb.pdf README.md REVIEW_REPORT.md preview-windows.bat
+          zip -q -r portfolio-v2-complete.zip index.html research portfolio publications experience education cv contact style.css assets favicon.svg robots.txt sitemap.xml profile.jpg CV_Rayan_Ajeeb.pdf README.md REVIEW_REPORT.md preview-windows.bat
       - name: Upload complete website and Windows launcher
         if: always()
         uses: actions/upload-artifact@v4

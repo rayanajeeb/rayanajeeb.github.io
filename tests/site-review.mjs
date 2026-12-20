@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const base = process.env.PREVIEW_BASE || 'http://127.0.0.1:8765';
-const slugs = ['', 'research', 'portfolio', 'software', 'publications', 'experience', 'education', 'cv', 'contact'];
+const slugs = ['', 'research', 'portfolio', 'publications', 'experience', 'education', 'cv', 'contact'];
 const sizes = { desktop:[1440,900], laptop:[1280,800], tablet:[768,1024], mobile:[390,844], small:[320,640] };
 const errors = [], warnings = [], checks = [], visual = [];
 const report = (name, ok, detail='') => { checks.push({name,ok,detail}); if(!ok) errors.push(name+(detail?' — '+detail:'')); };
@@ -35,7 +35,7 @@ for(const [size,[width,height]] of Object.entries(sizes)){
       });
       report(name+' '+size+' horizontal overflow',state.overflow<=1,String(state.overflow));
       report(name+' '+size+' images',state.badImg.length===0,state.badImg.join(','));
-      report(name+' '+size+' landmarks',state.hasMain && state.headings===1 && state.navCount>=9,JSON.stringify({headings:state.headings,nav:state.navCount}));
+      report(name+' '+size+' landmarks',state.hasMain && state.headings===1 && state.navCount===9,JSON.stringify({headings:state.headings,nav:state.navCount}));
       report(name+' '+size+' metadata',state.desc&&state.og&&state.jsonOK&&state.canonical==='https://rayanajeeb.github.io/'+(slug?slug+'/':''),'canonical '+state.canonical);
       if(size==='desktop'||size==='mobile'){
         const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
@@ -51,8 +51,8 @@ for(const [size,[width,height]] of Object.entries(sizes)){
     report(size+' mobile navigation present',await toggle.isVisible());
     await toggle.click();
     report(size+' mobile menu opens',await toggle.getAttribute('aria-expanded')==='true');
-    await page.locator('#primary-links a[href="/software/"]').click();
-    report(size+' mobile link transition',new URL(page.url()).pathname==='/software/');
+    await page.locator('#primary-links a[href="/portfolio/"]').click();
+    report(size+' mobile link transition',new URL(page.url()).pathname==='/portfolio/');
   }
   await context.close();
 }

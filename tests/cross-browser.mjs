@@ -1,7 +1,7 @@
 import {chromium, firefox, webkit} from 'playwright';
 import fs from 'node:fs/promises';
 const engines={chromium,firefox,webkit};
-const slugs=['','research','portfolio','software','publications','experience','education','cv','contact'];
+const slugs=['','research','portfolio','publications','experience','education','cv','contact'];
 const sizes={laptop:[1280,800],mobile:[390,844],small:[320,640]};
 const result={browsers:[],checks:0,passes:0,failures:[]};
 for(const [name,engine] of Object.entries(engines)){
