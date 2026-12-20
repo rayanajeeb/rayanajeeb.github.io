@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.error import HTTPError,URLError
 from urllib.request import Request,urlopen
 ROOT=Path(__file__).resolve().parents[1]
-PAGES=['index.html']+[p+'/index.html' for p in ['research','portfolio','software','publications','experience','education','cv','contact']]
+PAGES=['index.html']+[p+'/index.html' for p in ['research','portfolio','publications','experience','education','cv','contact']]
 class Links(HTMLParser):
     def __init__(self):super().__init__();self.urls=set()
     def handle_starttag(self,tag,attrs):
