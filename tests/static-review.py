@@ -101,7 +101,7 @@ try:
     check(urls==expected,'Sitemap URLs mismatch')
 except Exception as e:check(False,'Sitemap XML parse: '+str(e))
 check('Sitemap:' in (ROOT/'robots.txt').read_text(),'robots.txt sitemap')
-check((ROOT/'profile.jpg').read_bytes()[:3]==b'\\xff\\xd8\\xff','Portrait JPEG signature')
+check((ROOT/'profile.jpg').read_bytes()[:3]==bytes.fromhex('ffd8ff'),'Portrait JPEG signature')
 check((ROOT/'CV_Rayan_Ajeeb.pdf').read_bytes()[:4]==b'%PDF','CV PDF signature')
 try:ET.parse(ROOT/'assets/contact-schematic.svg');ET.parse(ROOT/'favicon.svg')
 except Exception as e:errors.append('SVG XML invalid '+str(e))
