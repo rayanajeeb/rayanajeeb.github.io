@@ -35,7 +35,7 @@ jobs:
       - name: Package complete deployable website
         if: always()
         run: |
-          zip -q -r portfolio-v2-complete.zip index.html research portfolio software publications experience education cv contact style.css assets favicon.svg robots.txt sitemap.xml profile.jpg CV_Rayan_Ajeeb.pdf README.md preview-windows.bat
+          zip -q -r portfolio-v2-complete.zip index.html research portfolio software publications experience education cv contact style.css assets favicon.svg robots.txt sitemap.xml profile.jpg CV_Rayan_Ajeeb.pdf README.md REVIEW_REPORT.md preview-windows.bat
       - name: Upload complete website and Windows launcher
         if: always()
         uses: actions/upload-artifact@v4
